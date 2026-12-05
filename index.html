@@ -336,6 +336,11 @@
             box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
         }
 
+        .road-stop.retry-stop {
+            background: #451a1a;
+            border: 3px dashed #fca5a5;
+        }
+
         .road-stop.done-stop {
             background: #1e293b;
             border: 3px solid #64748b;
@@ -354,7 +359,7 @@
             border-radius: 20px;
         }
 
-        .done-tag {
+        .status-tag {
             position: absolute;
             top: 8px;
             right: 10px;
@@ -366,6 +371,10 @@
             color: #94a3b8;
             font-weight: bold;
             user-select: none;
+        }
+
+        .road-stop.retry-stop .hidden-mystery {
+            color: #fca5a5;
         }
 
         .road-stop img {
@@ -567,7 +576,7 @@
         </div>
 
         <div id="finish-box">
-            <h2>🏁 All 15 Cards Completed!</h2>
+            <h2>🏁 All 15 Cards Mastered!</h2>
             <p id="summary" style="font-size: 1.2rem; font-weight: bold;"></p>
             <button type="button" class="again-btn" onclick="location.reload()">Play Again</button>
         </div>
@@ -605,7 +614,8 @@
         let currentCardIndex = -1;
 
         let remainingIndices = cards.map((_, i) => i);
-        let answeredStatus = {};
+        let masteredCards = {}; // idx -> true (فقط کارت‌های درست‌گفته شده کامل می‌شن)
+        let needsRetryCards = {}; // idx -> true (کارت‌های غلط‌گفته شده که تو لیست تاس می‌مونن)
         let studentCorrectCounts = {};
         let studentOrder = [...initialStudents];
 
@@ -708,22 +718,29 @@
 
             cards.forEach((file, idx) => {
                 const isCurrent = (idx === currentCardIndex);
-                const isDone = Object.prototype.hasOwnProperty.call(answeredStatus, idx);
+                const isMastered = Boolean(masteredCards[idx]);
+                const isRetry = !isMastered && Boolean(needsRetryCards[idx]);
 
                 const stop = document.createElement("div");
                 stop.className = "road-stop";
                 if (isCurrent) stop.classList.add("active-stop");
-                else if (isDone) stop.classList.add("done-stop");
+                else if (isMastered) stop.classList.add("done-stop");
+                else if (isRetry) stop.classList.add("retry-stop");
 
                 const badge = document.createElement("span");
                 badge.className = "stop-badge";
                 badge.textContent = `#${idx + 1}`;
                 stop.appendChild(badge);
 
-                if (isDone) {
+                if (isMastered) {
                     const tag = document.createElement("span");
-                    tag.className = "done-tag";
-                    tag.textContent = answeredStatus[idx] ? "✅" : "❌";
+                    tag.className = "status-tag";
+                    tag.textContent = "✅";
+                    stop.appendChild(tag);
+                } else if (isRetry) {
+                    const tag = document.createElement("span");
+                    tag.className = "status-tag";
+                    tag.textContent = "🔁";
                     stop.appendChild(tag);
                 }
 
@@ -740,7 +757,7 @@
                 } else {
                     const mystery = document.createElement("div");
                     mystery.className = "hidden-mystery";
-                    mystery.textContent = isDone ? "✔" : "❓";
+                    mystery.textContent = isMastered ? "✔" : "❓";
                     stop.appendChild(mystery);
                 }
 
@@ -781,13 +798,21 @@
         function markAnswer(isRight) {
             if (currentCardIndex === -1) return;
 
-            answeredStatus[currentCardIndex] = isRight;
             if (isRight) {
+                masteredCards[currentCardIndex] = true;
+                delete needsRetryCards[currentCardIndex];
                 studentCorrectCounts[currentStudent] = (studentCorrectCounts[currentStudent] || 0) + 1;
                 renderScoreboard();
+                // حذف قطعی کارت از لیست تاس فقط وقتی درست گفته شود
+                remainingIndices = remainingIndices.filter(i => i !== currentCardIndex);
+            } else {
+                // اگر غلط گفته شود، در remainingIndices می‌ماند تا دوباره در تاس بیاید
+                needsRetryCards[currentCardIndex] = true;
+                if (!remainingIndices.includes(currentCardIndex)) {
+                    remainingIndices.push(currentCardIndex);
+                }
             }
 
-            remainingIndices = remainingIndices.filter(i => i !== currentCardIndex);
             turnQuestionsAsked++;
             currentCardIndex = -1;
 
