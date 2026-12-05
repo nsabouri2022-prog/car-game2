@@ -22,23 +22,29 @@
             color: #0f172a;
         }
 
-        /* Car Selection Screen */
+        /* Setup Screen */
+        #setup-wrapper {
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         #setup-box {
             background: #ffffff;
-            padding: 32px;
+            padding: 28px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
-            max-width: 680px;
-            width: 100%;
             box-sizing: border-box;
         }
 
         .car-choices {
             display: flex;
             justify-content: center;
-            gap: 24px;
-            margin-top: 24px;
+            gap: 20px;
+            margin-top: 18px;
             flex-wrap: wrap;
         }
 
@@ -46,27 +52,148 @@
             border: 3px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 18px;
-            padding: 22px 30px;
-            font-size: 1.35rem;
+            padding: 18px 24px;
+            font-size: 1.2rem;
             font-weight: bold;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             transition: transform 0.2s, border-color 0.2s, background 0.2s;
-            min-width: 165px;
+            min-width: 145px;
         }
 
         .car-btn:hover {
-            transform: translateY(-6px) scale(1.04);
+            transform: translateY(-4px);
             border-color: #2563eb;
             background: #eff6ff;
         }
 
+        .car-btn.selected {
+            border-color: #2563eb;
+            background: #dbeafe;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
         .big-car-icon {
-            font-size: 4.5rem;
+            font-size: 4.2rem;
             line-height: 1;
+        }
+
+        .student-area {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quick-names {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chip-btn {
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .chip-btn.active-chip {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        #student-name-input {
+            width: 100%;
+            max-width: 340px;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #student-name-input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        #start-turn-btn {
+            margin-top: 8px;
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        #start-turn-btn:hover {
+            background: #15803d;
+            transform: scale(1.03);
+        }
+
+        /* Scoreboard Table below Setup Box */
+        #scoreboard-box {
+            background: #ffffff;
+            padding: 22px 26px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        #scoreboard-box h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        table.scores-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.05rem;
+        }
+
+        table.scores-table th,
+        table.scores-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        table.scores-table th {
+            background: #f8fafc;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        .correct-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 999px;
         }
 
         /* Main Game Container */
@@ -79,7 +206,6 @@
             gap: 22px;
         }
 
-        /* Top HUD & Big Dice */
         .hud {
             width: 100%;
             background: #ffffff;
@@ -94,9 +220,21 @@
             gap: 16px;
         }
 
-        .score {
-            font-size: 1.25rem;
+        .player-status {
+            font-size: 1.2rem;
             font-weight: bold;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .turn-pill {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 2px solid #93c5fd;
+            padding: 6px 14px;
+            border-radius: 12px;
         }
 
         .dice-wrap {
@@ -159,7 +297,6 @@
             margin-top: -2px;
         }
 
-        /* Road / Street Track */
         .road-wrapper {
             width: 100%;
             background: #334155;
@@ -246,7 +383,6 @@
             z-index: 10;
         }
 
-        /* Question & Evaluation Box */
         #question-box, #finish-box {
             display: none;
             background: #ffffff;
@@ -313,35 +449,58 @@
 
     <h1>🚗 Vocabulary Car Race</h1>
 
-    <!-- Step 1: Choose Car -->
-    <div id="setup-box">
-        <h2>Choose Your Car</h2>
-        <div class="car-choices">
-            <button class="car-btn" onclick="chooseCar('🚗')">
-                <span class="big-car-icon">🚗</span>
-                <span>Red Car</span>
-            </button>
-            <button class="car-btn" onclick="chooseCar('🚕')">
-                <span class="big-car-icon">🚕</span>
-                <span>Yellow Car</span>
-            </button>
-            <button class="car-btn" onclick="chooseCar('🚙')">
-                <span class="big-car-icon">🚙</span>
-                <span>Blue Car</span>
-            </button>
+    <!-- Step 1: Choose Car & Student + Scoreboard -->
+    <div id="setup-wrapper">
+        <div id="setup-box">
+            <h2>1. Choose Your Car</h2>
+            <div class="car-choices">
+                <button type="button" class="car-btn selected" data-car="🚗" onclick="selectCar('🚗', this)">
+                    <span class="big-car-icon">🚗</span>
+                    <span>Red Car</span>
+                </button>
+                <button type="button" class="car-btn" data-car="🚕" onclick="selectCar('🚕', this)">
+                    <span class="big-car-icon">🚕</span>
+                    <span>Yellow Car</span>
+                </button>
+                <button type="button" class="car-btn" data-car="🚙" onclick="selectCar('🚙', this)">
+                    <span class="big-car-icon">🚙</span>
+                    <span>Blue Car</span>
+                </button>
+            </div>
+
+            <div class="student-area">
+                <h2>2. Enter or Select Student Name</h2>
+                <div class="quick-names" id="quick-names"></div>
+                <input type="text" id="student-name-input" placeholder="e.g. Arsalan" autocomplete="off">
+                <button type="button" id="start-turn-btn" onclick="startTurn()">Start (3 Questions) ▶</button>
+            </div>
+        </div>
+
+        <div id="scoreboard-box">
+            <h3>🏆 Scoreboard (Correct Answers)</h3>
+            <table class="scores-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Correct Answers</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreboard-body"></tbody>
+            </table>
         </div>
     </div>
 
     <!-- Step 2: Road & Dice -->
     <div id="game-box">
         <div class="hud">
-            <div class="score">
-                ✅ Correct: <span id="yes-count">0</span> &nbsp;|&nbsp;
-                ❌ Wrong: <span id="no-count">0</span> &nbsp;|&nbsp;
-                🃏 Left: <span id="left-count">15</span>
+            <div class="player-status">
+                <span class="turn-pill" id="active-student-label">Player: -</span>
+                <span class="turn-pill" id="question-progress-label">Question: 0 / 3</span>
+                <span>🃏 Left: <strong id="left-count">15</strong></span>
             </div>
             <div class="dice-wrap">
-                <button id="roll-btn" onclick="rollDice()">🎲 Roll Dice</button>
+                <button type="button" id="roll-btn" onclick="rollDice()">🎲 Roll Dice</button>
                 <div id="dice-box">
                     <span id="dice-num">?</span>
                     <span class="dice-label">STOP #</span>
@@ -353,64 +512,133 @@
             <div class="road-grid" id="grid"></div>
         </div>
 
-        <!-- Revealed Flashcard Question -->
         <div id="question-box">
             <img id="q-img" src="" alt="Flashcard">
             <div class="prompt">What is this? / What color is it?</div>
             <div class="judge-btns">
-                <button class="judge-btn btn-yes" onclick="markAnswer(true)">✔</button>
-                <button class="judge-btn btn-no" onclick="markAnswer(false)">✖</button>
+                <button type="button" class="judge-btn btn-yes" onclick="markAnswer(true)">✔</button>
+                <button type="button" class="judge-btn btn-no" onclick="markAnswer(false)">✖</button>
             </div>
         </div>
 
-        <!-- Finish Box -->
         <div id="finish-box">
-            <h2>🏁 All Cards Completed!</h2>
-            <p id="summary" style="font-size: 1.25rem; font-weight: bold;"></p>
-            <button class="again-btn" onclick="location.reload()">Play Again</button>
+            <h2>🏁 All 15 Cards Completed!</h2>
+            <p id="summary" style="font-size: 1.2rem; font-weight: bold;"></p>
+            <button type="button" class="again-btn" onclick="location.reload()">Play Again</button>
         </div>
     </div>
 
     <script>
-        // ۱۵ عکس (اسم دقیق فایل‌ها را اینجا بگذارید)
         const cards = [
-            "Screenshot 2026-12-06 004823.png",
-            "Screenshot 2026-12-06 005220.png",
-            "Screenshot 2026-12-06 005618.png",
-            "Screenshot 2026-12-06 005717.png",
-            "Screenshot 2026-12-06 005855.png",
-            "6.png",
-            "7.png",
-            "8.png",
-            "9.png",
-            "10.png",
-            "11.png",
-            "12.png",
-            "13.png",
-            "14.png",
-            "15.png"
+            "1.png", "2.png", "3.png", "4.png", "5.png",
+            "6.png", "7.png", "8.png", "9.png", "10.png",
+            "11.png", "12.png", "13.png", "14.png", "15.png"
         ];
 
-        let carIcon = "🚗";
-        let currentIndex = -1;
-        let yesScore = 0;
-        let noScore = 0;
+        const initialStudents = ["سامیار", "ارسلان", "یزدان", "متین", "پرهام", "شروین"];
+        const questionsPerStudent = 3;
 
-        // لیست ایندکس‌های باقی‌مانده که هنوز بازی نشده‌اند
+        let selectedCar = "🚗";
+        let currentStudent = "";
+        let turnQuestionsAsked = 0;
+        let currentCardIndex = -1;
+
         let remainingIndices = cards.map((_, i) => i);
-        // وضعیت کارت‌های بازی‌شده: true = درست، false = غلط
-        let answeredStatus = {};
+        let answeredStatus = {}; // idx -> true/false
+        let studentCorrectCounts = {};
+        let studentOrder = [...initialStudents];
 
-        function getCardUrl(fileName) {
-            return encodeURIComponent(fileName);
+        initialStudents.forEach(name => {
+            studentCorrectCounts[name] = 0;
+        });
+
+        function renderQuickNames() {
+            const container = document.getElementById("quick-names");
+            container.innerHTML = "";
+            studentOrder.forEach(name => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip-btn" + (document.getElementById("student-name-input").value.trim() === name ? " active-chip" : "");
+                btn.textContent = name;
+                btn.onclick = () => {
+                    document.getElementById("student-name-input").value = name;
+                    renderQuickNames();
+                };
+                container.appendChild(btn);
+            });
         }
 
-        function chooseCar(icon) {
-            carIcon = icon;
-            document.getElementById("setup-box").style.display = "none";
+        function renderScoreboard() {
+            const tbody = document.getElementById("scoreboard-body");
+            tbody.innerHTML = "";
+            studentOrder.forEach((name, idx) => {
+                const tr = document.createElement("tr");
+                const count = studentCorrectCounts[name] || 0;
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(name)}</strong></td>
+                    <td><span class="correct-badge">${count}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function selectCar(icon, btnEl) {
+            selectedCar = icon;
+            document.querySelectorAll(".car-btn").forEach(b => b.classList.remove("selected"));
+            if (btnEl) btnEl.classList.add("selected");
+        }
+
+        function startTurn() {
+            if (remainingIndices.length === 0) {
+                showFinalSummary();
+                return;
+            }
+
+            const input = document.getElementById("student-name-input");
+            const enteredName = input.value.trim();
+            if (!enteredName) {
+                alert("لطفاً اسم زبان‌آموز را وارد یا انتخاب کنید.");
+                input.focus();
+                return;
+            }
+
+            currentStudent = enteredName;
+            if (!Object.prototype.hasOwnProperty.call(studentCorrectCounts, currentStudent)) {
+                studentCorrectCounts[currentStudent] = 0;
+                studentOrder.push(currentStudent);
+                renderQuickNames();
+                renderScoreboard();
+            }
+
+            turnQuestionsAsked = 0;
+            currentCardIndex = -1;
+
+            document.getElementById("setup-wrapper").style.display = "none";
             document.getElementById("game-box").style.display = "flex";
-            document.getElementById("left-count").textContent = remainingIndices.length;
+            document.getElementById("finish-box").style.display = "none";
+            document.getElementById("question-box").style.display = "none";
+            document.getElementById("roll-btn").style.display = "inline-block";
+            document.getElementById("dice-box").style.display = "flex";
+            document.getElementById("roll-btn").disabled = false;
+            document.getElementById("dice-num").textContent = "?";
+
+            updateHudLabels();
             drawRoad();
+        }
+
+        function updateHudLabels() {
+            document.getElementById("active-student-label").textContent =
+                `Student: ${currentStudent} (${selectedCar})`;
+            document.getElementById("question-progress-label").textContent =
+                `Question: ${turnQuestionsAsked} / ${questionsPerStudent}`;
+            document.getElementById("left-count").textContent = remainingIndices.length;
         }
 
         function drawRoad() {
@@ -418,7 +646,7 @@
             grid.innerHTML = "";
 
             cards.forEach((file, idx) => {
-                const isCurrent = (idx === currentIndex);
+                const isCurrent = (idx === currentCardIndex);
                 const isDone = Object.prototype.hasOwnProperty.call(answeredStatus, idx);
 
                 const stop = document.createElement("div");
@@ -440,13 +668,13 @@
 
                 if (isCurrent) {
                     const img = document.createElement("img");
-                    img.src = getCardUrl(file);
+                    img.src = file;
                     img.alt = "Stop " + (idx + 1);
                     stop.appendChild(img);
 
                     const car = document.createElement("div");
                     car.className = "car-on-road";
-                    car.textContent = carIcon;
+                    car.textContent = selectedCar;
                     stop.appendChild(car);
                 } else {
                     const mystery = document.createElement("div");
@@ -460,7 +688,7 @@
         }
 
         function rollDice() {
-            if (remainingIndices.length === 0) return;
+            if (remainingIndices.length === 0 || turnQuestionsAsked >= questionsPerStudent) return;
 
             const btn = document.getElementById("roll-btn");
             const diceBox = document.getElementById("dice-box");
@@ -469,14 +697,13 @@
 
             diceBox.classList.add("rolling");
 
-            // انتخاب تصادفی یکی از خانه‌های باقی‌مانده
             const randomSlot = Math.floor(Math.random() * remainingIndices.length);
             const chosenCardIndex = remainingIndices[randomSlot];
 
             setTimeout(() => {
                 diceBox.classList.remove("rolling");
-                currentIndex = chosenCardIndex;
-                diceNum.textContent = `#${currentIndex + 1}`;
+                currentCardIndex = chosenCardIndex;
+                diceNum.textContent = `#${currentCardIndex + 1}`;
 
                 drawRoad();
                 openQuestion();
@@ -484,39 +711,61 @@
         }
 
         function openQuestion() {
-            document.getElementById("q-img").src = getCardUrl(cards[currentIndex]);
+            document.getElementById("q-img").src = cards[currentCardIndex];
             document.getElementById("question-box").style.display = "block";
         }
 
         function markAnswer(isRight) {
-            if (currentIndex === -1) return;
+            if (currentCardIndex === -1) return;
 
-            answeredStatus[currentIndex] = isRight;
+            answeredStatus[currentCardIndex] = isRight;
             if (isRight) {
-                yesScore++;
-                document.getElementById("yes-count").textContent = yesScore;
-            } else {
-                noScore++;
-                document.getElementById("no-count").textContent = noScore;
+                studentCorrectCounts[currentStudent] = (studentCorrectCounts[currentStudent] || 0) + 1;
+                renderScoreboard();
             }
 
-            // حذف خانه فعلی از لیست خانه‌های باقی‌مانده
-            remainingIndices = remainingIndices.filter(i => i !== currentIndex);
-            document.getElementById("left-count").textContent = remainingIndices.length;
+            remainingIndices = remainingIndices.filter(i => i !== currentCardIndex);
+            turnQuestionsAsked++;
+            currentCardIndex = -1;
 
+            updateHudLabels();
             document.getElementById("question-box").style.display = "none";
             drawRoad();
 
             if (remainingIndices.length === 0) {
-                document.getElementById("roll-btn").style.display = "none";
-                document.getElementById("dice-box").style.display = "none";
-                document.getElementById("summary").textContent =
-                    `Correct: ${yesScore} | Wrong: ${noScore}`;
-                document.getElementById("finish-box").style.display = "block";
+                showFinalSummary();
+                return;
+            }
+
+            if (turnQuestionsAsked >= questionsPerStudent) {
+                returnToSetupForNextStudent();
             } else {
                 document.getElementById("roll-btn").disabled = false;
             }
         }
+
+        function returnToSetupForNextStudent() {
+            document.getElementById("game-box").style.display = "none";
+            document.getElementById("setup-wrapper").style.display = "flex";
+            document.getElementById("student-name-input").value = "";
+            renderQuickNames();
+            renderScoreboard();
+        }
+
+        function showFinalSummary() {
+            document.getElementById("roll-btn").style.display = "none";
+            document.getElementById("dice-box").style.display = "none";
+            const summaryLines = studentOrder
+                .map(name => `${name}: ${studentCorrectCounts[name] || 0}`)
+                .join(" | ");
+            document.getElementById("summary").textContent = summaryLines;
+            document.getElementById("finish-box").style.display = "block";
+        }
+
+        document.getElementById("student-name-input").addEventListener("input", renderQuickNames);
+
+        renderQuickNames();
+        renderScoreboard();
     </script>
 </body>
 </html>
